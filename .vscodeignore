@@ -1,0 +1,10 @@
+.vscode/**
+src/**
+node_modules/**
+tsconfig.json
+gemini-quota-hud.js
+*.vsix
+.gitignore
+pnpm-lock.yaml
+pnpm-workspace.yaml
+antigravity-2-plugin/**

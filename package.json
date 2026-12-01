@@ -1,0 +1,127 @@
+{
+  "name": "antigravity-limits-monitor",
+  "displayName": "Antigravity Limits Monitor",
+  "description": "Real-time 5-hour and weekly model quota HUD for Antigravity IDE (Gemini, Claude & GPT) in the status bar and a sleek dashboard.",
+  "version": "1.0.9",
+  "publisher": "ZeroCool22",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ZeroCool22/AG-IDE-Limits-Monitor.git"
+  },
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "antigravity",
+    "gemini",
+    "claude",
+    "quota",
+    "limits",
+    "monitor",
+    "hud",
+    "usage"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "antigravityLimits.openDashboard",
+        "title": "Antigravity Limits: Open Dashboard",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "antigravityLimits.refresh",
+        "title": "Antigravity Limits: Refresh Now",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "antigravityLimits.toggleDisplayMode",
+        "title": "Antigravity Limits: Toggle Remaining / Used %"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "antigravity-limits",
+          "title": "Antigravity Limits",
+          "icon": "media/activity-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "antigravity-limits": [
+        {
+          "type": "webview",
+          "id": "antigravityLimits.sidebarView",
+          "name": "Quota Monitor"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Antigravity Limits Monitor",
+      "properties": {
+        "antigravityLimits.refreshIntervalSeconds": {
+          "type": "number",
+          "default": 10,
+          "minimum": 5,
+          "maximum": 600,
+          "description": "Automatic refresh interval in seconds."
+        },
+        "antigravityLimits.displayMode": {
+          "type": "string",
+          "enum": [
+            "remaining",
+            "used"
+          ],
+          "default": "remaining",
+          "description": "Show remaining percentage (e.g. 79% left) or used percentage (e.g. 21% used)."
+        },
+        "antigravityLimits.showSecondaryGroupInStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Claude & GPT quota alongside Gemini quota in the status bar."
+        },
+        "antigravityLimits.lowQuotaWarningThreshold": {
+          "type": "number",
+          "default": 15,
+          "minimum": 0,
+          "maximum": 50,
+          "description": "Show a warning notification when remaining quota drops below this percentage (0 to disable)."
+        },
+        "antigravityLimits.language": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "en",
+            "es"
+          ],
+          "default": "auto",
+          "description": "Display language for the HUD and notifications."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm --config.verify-deps-before-run=false run build",
+    "build": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --minify",
+    "watch": "esbuild src/extension.ts --bundle --outfile=dist/extension.js --external:vscode --format=cjs --platform=node --sourcemap --watch",
+    "typecheck": "tsc --noEmit",
+    "package": "vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.2.1",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0"
+  }
+}
