@@ -21,3 +21,9 @@ Real-time **5-hour** and **weekly** model quota HUD for **Antigravity IDE** (Gem
 - `Antigravity Limits: Open Dashboard`
 - `Antigravity Limits: Refresh Now`
 - `Antigravity Limits: Toggle Remaining / Used %`
+
+## Install
+
+Download the **vsix** file from here:
+
+https://open-vsx.org/extension/ZeroCool22/antigravity-limits-monitor
