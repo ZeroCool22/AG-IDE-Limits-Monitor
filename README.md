@@ -1,4 +1,4 @@
-# Antigravity Limits Monitor
+# Antigravity IDE Limits Monitor
 
 Real-time **5-hour** and **weekly** model quota HUD for **Antigravity IDE** (Gemini, Claude & GPT models).
 
