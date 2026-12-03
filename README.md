@@ -27,3 +27,8 @@ Real-time **5-hour** and **weekly** model quota HUD for **Antigravity IDE** (Gem
 Download the **vsix** file from here:
 
 https://open-vsx.org/extension/ZeroCool22/antigravity-limits-monitor
+
+And install from:
+
+<img width="640" height="278" alt="Screenshot_3d" src="https://github.com/user-attachments/assets/4cd8d6a5-a0a0-4f5b-8ecb-33164ad502f7" />
+
